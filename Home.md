@@ -12,6 +12,10 @@ One time only, create the environment: `conda create -yn cec nodejs`.
 
 From then on, every time you login you need to load the conda3 module and do `source activate cec`
 
+### Get ORSM data
+
+You need to download the OSRM data onto farm and put it in your home directory before the project will run.  Use wget to download.
+
 ### Run the project
 
 If you haven't already, `git clone https://github.com/ucdavis/cec-dataprep` to get this project and then `npm install` your dependencies.
