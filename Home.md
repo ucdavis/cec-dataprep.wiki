@@ -10,7 +10,9 @@ First, load the conda module in farm `module load conda3`.
 
 One time only, create the environment: `conda create -yn cec nodejs`.
 
-From then on, every time you login you need to load the conda3 module and do `source activate cec`
+From then on, every time you login you need to load the conda3 module and do `source activate cec`.
+
+It also might be a good idea to write your startup into a bash script and then use `source startup.sh`.
 
 ### Get ORSM data
 
