@@ -64,3 +64,5 @@ sh ./download-pixels-from-box.sh
 Now we can kick off the download by simply running `sbatch download-pixels-from-box-runner.sh`.
 
 All of the files in the given box directory will be downloaded in a flat (no-directory) structure to ~/boxftp.
+
+For comparison, downloading 21 pixel files of approx 50-75GB took about 40min.
