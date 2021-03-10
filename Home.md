@@ -62,6 +62,6 @@ You can monitor your submitted job with `squeue -u $USER`
 
 ### Get the CSV file(s)
 
-Make the file accessible via link, possibly using Box.  If you use box, you must copy the "direct download link" and not preview share link.
+For bulk downloading, see https://github.com/ucdavis/cec-dataprep/wiki/Downloading.
 
-Download it into a subfolder of your home directory: `wget -O file.csv https://url.com/`
+For individual downloading, make the file accessible via link, possibly using Box.  If you use box, you must copy the "direct download link" and not preview share link.  Download it into a subfolder of your home directory: `wget -O file.csv https://url.com/`
