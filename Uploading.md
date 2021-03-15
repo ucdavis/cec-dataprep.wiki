@@ -4,11 +4,12 @@ Once we have processed CSV files, we would like to upload the CSV data to our pr
 
 Assumption: Each CSV file is for a given county and year.  ex: Lassen_2020.csv.
 
-The following python3 script will extract the county & year from the given csv file and check our destination database to ensure that matching data has not already been uploaded.  It will then proceed to use the psycopg2 library to call the pg COPY command to efficiently transfer data.
+The following python3 script will extract the county & year from the given csv file and check our destination database to ensure that matching data has not already been uploaded.  It will then proceed to use the psycopg2 library to call the pg COPY command to efficiently transfer data.  Finally, it will copy the provided file to a folder indicating the process is complete.
 
 ```
 import psycopg2
 import sys
+import shutil
 
 if len(sys.argv) != 2:
     print('Useage: python script.py processed-file.csv')
@@ -58,4 +59,11 @@ else:
     
 cur.close()
 conn.close()
+
+print('Data upload completed, moving file to completed directory')
+
+shutil.move(path, f'/home/postit/pixels/uploaded/{county}-{year}.csv')
+
+print('Moving complete, exiting')
+
 ```
