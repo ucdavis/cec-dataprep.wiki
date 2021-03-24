@@ -34,7 +34,7 @@ f.close()
 conn = psycopg2.connect(host='169.237.124.86',
                        dbname='cecdss',
                        user='cecdss',
-                       password='uRB4vOfFJjNQ1y4cNBCDb8D1',
+                       password='pass',
                        port='5432')  
 #create a cursor object 
 #cursor object is used to interact with the database
