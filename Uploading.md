@@ -31,7 +31,7 @@ county = cols[13]
 f.close()
 
 #connect to the database
-conn = psycopg2.connect(host='169.237.124.86',
+conn = psycopg2.connect(host='hostname',
                        dbname='cecdss',
                        user='cecdss',
                        password='pass',
