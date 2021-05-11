@@ -1,5 +1,29 @@
 In order to get OSRM data, you need to download the California Open Street Map data and then process it using OSRM. 
 
-https://hub.docker.com/r/osrm/osrm-backend
+## Setup
 
-Need to update amount of RAM available to docker so it can run all of California:  https://docs.docker.com/docker-for-mac/#memory.  I used 16GB.
+Get the docker image:
+
+`docker pull osrm/osrm-backend`
+
+Next, in some folder grab the California OSM data:
+
+`wget http://download.geofabrik.de/north-america/us/california-latest.osm.pbf`
+
+Make sure you have enough RAM available to docker.  I used 16GB. See: https://docs.docker.com/docker-for-mac/#memory.
+
+## Profile
+
+OSRM needs a vehicle transportation profile to run.  By default they include examples such as car or bicycle.  We are using a special forestry profile.  Whatever profile you use, pass it in during the first step below.
+
+## Process OSM files
+
+`docker run -t -v "${PWD}:/data" osrm/osrm-backend osrm-extract -p /opt/car.lua /data/california-latest.osm.pbf`
+
+`docker run -t -v "${PWD}:/data" osrm/osrm-backend osrm-partition /data/california-latest.osrm`
+
+`docker run -t -v "${PWD}:/data" osrm/osrm-backend osrm-customize /data/california-latest.osrm`
+
+This should give you a directory full of `*.osrm.*` files which you can use with the OSRM JS library.
+
+More info about the docker container and OSRM backend info available at: https://hub.docker.com/r/osrm/osrm-backend
