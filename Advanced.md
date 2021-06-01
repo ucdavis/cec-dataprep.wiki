@@ -70,3 +70,5 @@ rm $PIXEL_FILE
 mv $TREATED_OUT_FILE /home/$USER/pixels/results/
 
 ```
+
+Now you can just run the runner with `sh dataprep-runner.sh` and it'll submit one job for each CSV file.
