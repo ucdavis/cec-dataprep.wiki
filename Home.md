@@ -40,6 +40,8 @@ hostname
 export OSRM_FILE="/home/postit/osrm-data/california-latest.osrm"
 export PIXEL_FILE="/home/postit/pixels/sierra-pixels.csv"
 export HGT_FILES="/home/postit/hgt/"
+export HGT_USER="postit"
+export HGT_PASS="PASSWORD"
 export TREATED_OUT_FILE="/home/postit/results.csv"
 # export DEBUG=knex:tx
 export NODE_OPTIONS="--max-old-space-size=8192" #increase to 8gb
