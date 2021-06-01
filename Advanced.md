@@ -52,6 +52,8 @@ hostname
 # Set your variables
 export OSRM_FILE="/home/$USER/osrm-data/california-latest.osrm"
 export HGT_FILES="/home/$USER/hgt/"
+export HGT_USER="postit"
+export HGT_PASS="PASSWORD"
 
 # copy the file into processing directory/scratch for this job
 mkdir -p /scratch/$USER/$SLURM_JOBID
