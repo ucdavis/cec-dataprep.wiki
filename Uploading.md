@@ -73,3 +73,5 @@ print('Moving complete, exiting')
 Should be able to use `*.csv` instead of file name to upload all CSV files.
 
 curl -1 -v --disable-epsv --ftp-skip-pasv-ip -u srkirkland@ucdavis.edu --ftp-ssl --upload-file filename.csv "ftps://ftp.box.com:990/CEC DSS Project/Project Tasks/Task 2 - Spatial Analysis to Locate the Woody Feedstock/Sierra_Processed_Clusters/"
+
+Alternately, you can FTP in `ftp ftp.box.com` and then type `passive on` and optionally `prompt` (to remove confirmation prompts).  Then you can use `mput *.csv` to upload.
