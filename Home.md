@@ -26,6 +26,11 @@ Now create a batch file to run the main job over `NUM_CLUSTERS` clusters.
 
 `dataprep.sh`
 ```
+#!/bin/bash -l
+
+# Name of the job - You'll probably want to customize this.
+#SBATCH -J dataprep
+
 # Standard out and Standard Error output files with the job number in the name.
 #SBATCH -o slurm-dataprep-%j.output
 #SBATCH -e slurm-dataprep-%j.output
