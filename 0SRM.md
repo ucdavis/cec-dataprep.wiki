@@ -18,6 +18,13 @@ OSRM needs a vehicle transportation profile to run.  By default they include exa
 
 ## Process OSM files
 
+It's possible to process OSRM extract data directly from the nodeJS binding libs:
+
+`node_modules/osrm/lib/binding/osrm-extract data.osm.pbf -p node_modules/osrm/profiles/car.lua`
+`node_modules/osrm/lib/binding/osrm-contract data.osrm`
+
+See https://github.com/Project-OSRM/osrm-backend/blob/master/docs/nodejs/api.md for more details.  This seems to be the easiest method, but an officially recommended docker method is also provided below.
+
 `docker run -t -v "${PWD}:/data" osrm/osrm-backend osrm-extract -p /opt/car.lua /data/california-latest.osm.pbf`
 
 `docker run -t -v "${PWD}:/data" osrm/osrm-backend osrm-partition /data/california-latest.osrm`
