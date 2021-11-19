@@ -1,10 +1,14 @@
-In order to get OSRM data, you need to download the California Open Street Map data and then process it using OSRM. 
+In order to get OSRM data, you need to download the California Open Street Map data and then process it using OSRM.  The OSRM process can happen either in docker or using the nodeJS binding libraries.
 
 ## Setup
 
-Get the docker image:
+DOCKER: Get the docker image:
 
 `docker pull osrm/osrm-backend`
+
+NodeJS:
+
+`npm install osrm`
 
 Next, in some folder grab the California OSM data:
 
@@ -18,7 +22,7 @@ OSRM needs a vehicle transportation profile to run.  By default they include exa
 
 ## Process OSM files
 
-It's possible to process OSRM extract data directly from the nodeJS binding libs:
+NodeJS:
 
 `node_modules/osrm/lib/binding/osrm-extract data.osm.pbf -p node_modules/osrm/profiles/car.lua`
 `node_modules/osrm/lib/binding/osrm-contract data.osrm`
