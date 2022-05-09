@@ -14,8 +14,12 @@ Now build this repo as usual using
 
 `npm install && npm run build`
 
-## 
+## Run
 
 Finally we simply run the script and let it go to work
 
 `node shapes.js`
+
+If you have an especially big shapefile, you might need to run node with extra memory allocated.  Example:
+
+`node --max-old-space-size=16096 shapes.js`  
