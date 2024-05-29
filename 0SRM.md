@@ -26,7 +26,7 @@ NodeJS:
 
 `node_modules/@project-osrm/osrm/lib/binding/osrm-extract data/california-latest.osm.pbf -p node_modules/@project-osrm/osrm/profiles/forestry.lua`
 
-`node_modules/osrm/lib/binding/osrm-contract data/california-latest`
+`node_modules/@project-osrm/osrm/lib/binding/osrm-contract data/california-latest`
 
 See https://github.com/Project-OSRM/osrm-backend/blob/master/docs/nodejs/api.md for more details.  This seems to be the easiest method, but an officially recommended docker method is also provided below.
 
