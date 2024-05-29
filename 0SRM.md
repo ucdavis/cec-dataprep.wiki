@@ -2,30 +2,31 @@ In order to get OSRM data, you need to download the California Open Street Map d
 
 ## Setup
 
-DOCKER: Get the docker image:
+DOCKER (optional): Get the docker image:
 
 `docker pull osrm/osrm-backend`
 
 NodeJS:
 
-`npm install osrm`
+`npm install @project-osrm/osrm`
 
 Next, in some folder grab the California OSM data:
 
-`wget http://download.geofabrik.de/north-america/us/california-latest.osm.pbf`
+`curl -O https://download.geofabrik.de/north-america/us/california-latest.osm.pbf`
 
-Make sure you have enough RAM available to docker.  I used 16GB. See: https://docs.docker.com/docker-for-mac/#memory.
+Make sure you have enough RAM available to docker if you are going to use it.  I used 16GB. See: https://docs.docker.com/docker-for-mac/#memory.
 
 ## Profile
 
-OSRM needs a vehicle transportation profile to run.  By default they include examples such as car or bicycle.  We are using a special forestry profile.  Whatever profile you use, pass it in during the first step below.
+OSRM needs a vehicle transportation profile to run.  By default they include examples such as car or bicycle.  We are using a special forestry profile.  Whatever profile you use, pass it in during the first step below.  It needs to be in the correct node_modules directory to run.
 
 ## Process OSM files
 
 NodeJS:
 
-`node_modules/osrm/lib/binding/osrm-extract data.osm.pbf -p node_modules/osrm/profiles/car.lua`
-`node_modules/osrm/lib/binding/osrm-contract data.osrm`
+`node_modules/@project-osrm/osrm/lib/binding/osrm-extract data/california-latest.osm.pbf -p node_modules/@project-osrm/osrm/profiles/forestry.lua`
+
+`node_modules/osrm/lib/binding/osrm-contract data/california-latest`
 
 See https://github.com/Project-OSRM/osrm-backend/blob/master/docs/nodejs/api.md for more details.  This seems to be the easiest method, but an officially recommended docker method is also provided below.
 
