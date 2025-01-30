@@ -33,11 +33,10 @@ The project contains three main repositories:
    - [Running the backend](#4-running-the-backend)
 6. [Dataprep Installation (cec-dataprep)](#dataprep-installation-cec-dataprep)
    - [Set up the environment](#1-set-up-the-environment-2)
-   - [Download the data file](#2-download-the-data-file)
-   - [Split the processed data county-wise](#3-split-the-processed-data-county-wise)
-   - [Populate the treatedclusters table](#4-populate-the-treatedclusters-table)
-   - [Populate the substations table](#5-populate-the-substations-table)
-   - [Populate the treatedClustersInfo table](#6-populate-the-treatedclustersinfo-table)
+   - [Working with raw data](#2-working-with-raw-data)
+   - [Working with processed data](#3-working-with-processed-data)
+   - [Populate the substations table](#4-populate-the-substations-table)
+   - [Populate the treatedClustersInfo table](#5-populate-the-treatedclustersinfo-table)
 7. [Contact Us](#contact)
 
 ## [Prerequisites](#prerequisites)
@@ -72,27 +71,28 @@ _Note: You need to have postgresql 16 or higher installed_
 
 ### [Local PostgreSQL Setup](#local-postgresql-setup)
 
-####  1. Start PostgreSQL service (if not already running)
-   - On Windows:
+#### 1. Start PostgreSQL service (if not already running)
+
+- On Windows:
 
      ```bash
      # Check PostgreSQL service status
      net start postgresql-x64-12
      ```
 
-   - On Mac:
+- On Mac:
 
      ```bash
      brew services start postgresql
      ```
 
-   - On Linux:
+- On Linux:
 
      ```bash
      sudo service postgresql start
      ```
 
-####  2. Create a new database
+#### 2. Create a new database
 
    ```bash
    # Login to psql as postgres user
@@ -108,6 +108,7 @@ _Note: You need to have postgresql 16 or higher installed_
 ### [Verifying dB Setup](#verifying-db-setup)
 
 #### 1. Connect to the database
+
 ```
 psql -U postgres -d cecdss
 ```
@@ -120,28 +121,26 @@ psql -U postgres -d cecdss
 
 ### [Creating tables and adding data to the db](#creating-tables-and-adding-data-to-the-db)
 
-####  You can create tables using two methods:
+#### You can create tables using two methods
 
-#####  1. Tables only:
+##### 1. Tables only
 
-Run the script _db_tables.sql_ found in the _sql_ folder in the _cec-dataprep_ repo to create tables in the _cecdss_ dB you created in psql. This will NOT add data to it and the processing and adding of data is explained in the later steps. 
+Run the script _db_tables.sql_ found in the _sql_ folder in the _cec-dataprep_ repo to create tables in the _cecdss_ dB you created in psql. This will NOT add data to it and the processing and adding of data is explained in the later steps.
 
-
-#####  2. All Data including tables:
+##### 2. All Data including tables
 
 Download and run the SQL dump file _cecdss_v2_dump.sql_ (around 1.2 Gigs) which can be found [here](https://ucdavis.box.com/s/avjix9opltryjkqpwmdmsvxpecpnc4sy). This will load the entire dB on your local. If you don't get access to this file please contact [_frredss@ucdavis.edu_](mailto:frredss@ucdavis.edu).
 
 ### [Troubleshooting](#troubleshooting)
 
-####  1. If you get permission errors:
+#### 1. If you get permission errors
 
 ```
 -- Inside psql, grant privileges
 GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA public TO your_username;
 ```
 
-#### 2. If you need to reset the database:
-
+#### 2. If you need to reset the database
 
 ```
 DROP DATABASE cecdss;
@@ -164,7 +163,7 @@ npm install
 
 This web front-end relies on the backend project [https://github.com/ucdavis/cecdss-backend](https://github.com/ucdavis/cecdss-backend) to be running and accessible.  By default the backend is expected to be running at localhost:3000 but this can be changed in [config.ts](https://github.com/ucdavis/cecdss/blob/master/src/components/Shared/config.ts) file. You can point to the production backend by making `LOCAL_DEVEOPMENT_MODE = false`.
 
-###  [3. Run the app locally](#3-run-the-app-locally)
+### [3. Run the app locally](#3-run-the-app-locally)
 
 To run locally on port 3001 (the [backend app](https://github.com/ucdavis/cecdss-backend) will be running on 3000 - discussed below).
 
@@ -210,7 +209,7 @@ npm rebuild
 
 ### [2. OSRM Setup](#2-osrm-setup)
 
-Routing information for california must be available to this program.  You can create an OSRM extract yourself by following the guides at the [official OSRM website](http://project-osrm.org/). 
+Routing information for california must be available to this program.  You can create an OSRM extract yourself by following the guides at the [official OSRM website](http://project-osrm.org/).
 
 Or else, follow the below instructions to create OSRM bindings on your local.
 
@@ -268,7 +267,7 @@ More info about the docker container and OSRM backend info available at: <https:
 
 ### [3. Config setup](#3-config-setup)
 
-The following **environmental variables** must be set to connect to the dB. 
+The following **environmental variables** must be set to connect to the dB.
 
 ```
 DB_HOST=xyz 
@@ -285,7 +284,7 @@ We recommend you create a file in the project root called `.env` and then specif
 
 ### [4. Running the backend](#4-running-the-backend)
 
-At this point you are ready to run the cecdss-backend. 
+At this point you are ready to run the cecdss-backend.
 
 Type `npm run dev` to launch the app at <https://localhost:3000>.
 
@@ -298,13 +297,19 @@ _Note: The below steps (dataprep) are recommended if you've not installed the da
 <hr>
 
 ## [Dataprep Installation (cec-dataprep)](#dataprep-installation-cec-dataprep)
-This repo is used to process the raw data and populate the `cecdss` backend. 
+
+This repo is used to process the raw data and populate the `cecdss` backend.
 
 ### [1. Set up the environment](#1-set-up-the-environment-2)
+
+#### a. Install the dependencies
 
 ```
 # Open the folder through the terminal
 cd cec-dataprep
+
+# Install the dependencies
+npm install
 
 # Create and activate virtual environment
 python -m venv venv
@@ -314,28 +319,56 @@ source venv/bin/activate  # On Windows use: venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-### [2. Download the data](#2-download-the-data)
+#### b. Setting up the environment variables
 
-Create a new folder `data` in the project root. 
+DotEnv is supported, or any other standard method of setting environmental variables will work
 
-Download the processed data from [here](https://ucdavis.box.com/s/u43zontvc98q1i1rbsf5o5qml01asux9) and place it in the `data` folder.
+Variable | Purpose | Default
+--- | --- | ---
+PIXEL_FILE | The input raw pixel file | `none`
+TREATED_OUT_FILE | Where to create the output file | `none`
+OSRM_FILE | Location of the main OSRM file | `./data/california-latest.osrm`
+HGT_FILES | Elevation info is automatically downloaded here | `./data`
 
-### [3. Split the processed data county-wise](#3-split-the-processed-data-county-wise)
+#### c. Running Locally 
 
-In order to process data and populate the `treatedclusters` table we need to split the `GLBRT_processed` county-wise in order to execute chunk-wise processing. 
+Use the below command in the terminal.
 
-Run the `split_csv.py` file which takes in 1 argument. The `arg` should be the relative path of the processed data (note: The python environment has to be activated). 
+```
+    npm run build
+```
+
+### [2. Working with raw data](#2-working-with-raw-data)
+
+1. Download the data folder from box at the following link: <https://ucdavis.box.com/s/bmyts3ps4e04yxs7uw7jla8bltq4rezp>
+2. Place it in the project root and rename it `data`.
+3. When running 2025 data, leave the file names as they are. When running 2030 data, change line 25 in index.ts to `./data/complete_GLRBT_2030.csv` instead of `./data/complete_GLRBT_2025.csv`.
+4. Running the `index.ts` file will process the above files to create the output - `GLBRT_processed.csv`.
+5. If you directly want to work with the _processed_ data then follow section 3 below or you can generate your own as per the above instructions.
+
+_Note: The below steps are to work with the `GLBRt_processed.csv` processed data_
+
+
+### [3. Working with processed data](#3-working-with-processed-data)
+
+Download the processed data from [here](https://ucdavis.box.com/s/u43zontvc98q1i1rbsf5o5qml01asux9) and place it in the `data` folder if you haven't generated it on your own.
+
+#### a. Split the processed data county-wise
+
+In order to process data and populate the `treatedclusters` table we need to split the `GLBRT_processed` county-wise in order to execute chunk-wise processing.
+
+Run the `split_csv.py` file which takes in 1 argument. The `arg` should be the relative path of the processed data (note: The python environment has to be activated).
 
 ```
     # Example command in the terminal to run the split_csv.py file
     cec-dataprep/my_env/bin/python cec-dataprep/split_csv.py cec-dataprep/data/GLRBT_processed.csv
 ```
 
-This takes some time to run. A new folder `split_files` will be created which has `.csv` in the format `county_name.csv`. For entries with no county name the entries will be added to `No_Country.csv`. There should be 59 files. 
+This takes some time to run. A new folder `split_files` will be created which has `.csv` in the format `county_name.csv`. For entries with no county name the entries will be added to `No_Country.csv`. There should be 59 files.
 
-### [4. Populate the treatedclusters table](#4-populate-the-treatedclusters-table)
+#### b. Populate the treatedclusters table
 
-After running the `split_csv.py` file, to populate the `treatedclusters` table, run the `process_uploads.py` file. This will upload the data in the `split_files` folder to the `treatedclusters` table in the dB. 
+After running the `split_csv.py` file, to populate the `treatedclusters` table, run the `process_uploads.py` file. This will upload the data in the `split_files` folder to the `treatedclusters` table in the dB.
 
 Before running the file make sure to add your local dB connection details to the `connect_to_db()` function.
 
@@ -346,22 +379,21 @@ The `process_uploads.py` file which takes in 1 argument. The `arg` should be the
     cec-dataprep/my_env/bin/python cec-dataprep/process_uploads.py cec-dataprep/split_csv
 ```
 
-
 Two new folders will be created - `upload_completed` and `error_files`. The program will shift the files from `split_csv` to `upload_complete` once it has successfully processed each `county_name.csv` file. If there's an error then the file will be shifted to the `error_files` folder from where you can debug and add that data later on.
 
 With this you've successfully populated the `treatedclusters` table.
 
-### [5. Populate the substations table](#5-populate-the-substations-table)
+### [4. Populate the substations table](#populate-the-substations-table)
 
 Given you are connected to your own local dB, download and run the `substations.sql` dump file found [here](https://ucdavis.box.com/s/ea0c1l7ia32eql333bdw4areu74qu3gv) which will populate your `substations` table.
 
-### [6. Populate the treatedClustersInfo table](#6-populate-the-treatedclustersinfo-table)
+### [5. Populate the treatedClustersInfo table](#populate-the-treatedclustersinfo-table)
 
 Download the `clusters.zip` file found [here](https://ucdavis.box.com/s/glkhq4mqr90bi6nf9mmyzr3sq3qvgids) and place it in the `data` folder.
 
-In the `shapes.ts` file, make sure to add your local dB connection details to the `upload()` function. Furthermore, check the relative path of the `clusters.zip` in `process`. 
+In the `shapes.ts` file, make sure to add your local dB connection details to the `upload()` function. Furthermore, check the relative path of the `clusters.zip` in `process`.
 
-Finally, running the file will populate the treatedClustersInfo table. 
+Finally, running the file will populate the treatedClustersInfo table.
 
 ## [Contact Us](#contact)
 
